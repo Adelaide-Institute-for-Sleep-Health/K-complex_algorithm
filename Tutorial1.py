@@ -85,13 +85,13 @@ def main():
     events_mne = np.vstack([onsets, np.zeros_like(onsets), np.ones_like(onsets)]).T
 
 
-    ep = mne.Epochs(raw, events_mne, picks=['EEG'],baseline=None,tmin=tmin,tmax=tmax)
+    ep = mne.Epochs(raw, events_mne, picks=['eeg'],baseline=None,tmin=tmin,tmax=tmax)
 
     # Plot each individuals K-complexes
     ep.plot(block=True)
 
     # Plot a similar Figure 4 in our manuscript
-    ep.plot_image(group_by=None, picks=['EEG'], vmin=-50, vmax=50)
+    ep.plot_image(group_by=None, picks=['eeg'], vmin=-50, vmax=50)
 
 if __name__ == "__main__":
     main()
